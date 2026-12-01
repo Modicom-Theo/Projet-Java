@@ -1,11 +1,11 @@
 package test;
 import java.util.Scanner;
-import vehicules.Vehicule;
+
+import vehicules.*;
 
 public class TestVehicules {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         Vehicule v1 = new Vehicule();
         v1.afficherInfos();
 
@@ -28,6 +28,33 @@ public class TestVehicules {
 
         System.out.print("Copie : ");
         v3.afficherInfos();
+
+        System.out.print("Total de vehicules: " + Vehicule.getCompteurVehicules());
+
+        Vehicule[] vehicules = {
+                new Vehicule("AB-123-CD", "Renault", "laguna", 35.0),
+                new Vehicule("AB-345-CD", "BMW", "M2", 45),
+                new Vehicule("AB-456-CD", "Audi", "A2", 30)
+        };
+
+        for (Vehicule vehicule : vehicules) {
+            System.out.println(vehicule);
+        }
+
+        Vehicule[] flotte = {
+                new Voiture("AA-111-BB","Peugeot","308",45.0,5,"Essence",false),
+                new Moto("AA-222-BB","Yamaha","MT-07",30.0,689),
+                new Utilitaire("AA-333-BB","Renault","Master",60.0,12.0,1200),
+                new VehiculeLuxe("AA-444-BB","Mercedes","Classe S",250.0,4,"Essence",true,
+                        true, new String[]{"WiFi","Bar"})
+        };
+        for (Vehicule v : flotte) {
+            System.out.println(v);
+            if (v instanceof Moto) {
+                Moto m = (Moto) v;
+                System.out.println("Permis A2/A requis : " + m.necessitePermisA2OuA());
+            }
+        }
 
         sc.close();
     }

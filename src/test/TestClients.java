@@ -12,5 +12,8 @@ public class TestClients {
         Client c2 = new Client(c1);
         System.out.println(c2);
         System.out.println("Âge : " + c2.calculerAge(anneeCourante) + " ans");
+
+        System.out.println("Total de clients :"+ Client.getCompteurClients());
+
     }
 }
